@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Mody — Product Strategist & Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:      #edeae6;
+      --bg2:     #e6e3de;
+      --white:   #ffffff;
+      --fg:      #1a1918;
+      --fg2:     #5c5955;
+      --fg3:     #9b9792;
+      --border:  #d0ccc6;
+      --border2: #bebab4;
+      --black:   #1a1918;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── Custom cursor ── */
+    #cur {
+      position: fixed; width: 7px; height: 7px;
+      background: var(--fg); border-radius: 50%;
+      pointer-events: none; z-index: 10000;
+      transform: translate(-50%,-50%);
+      transition: transform 0.15s, width 0.2s, height 0.2s, background 0.2s;
+    }
+    #cur.big { width: 36px; height: 36px; background: transparent; border: 1.5px solid var(--fg); }
+
+    /* ── Progress bar ── */
+    #prog {
+      position: fixed; top: 0; left: 0; height: 1px;
+      background: var(--fg); z-index: 1000; width: 0;
+      transition: width 0.08s linear;
+    }
+
+    /* ── Bottom nav (Paragon style) ── */
+    #bottom-nav {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+      z-index: 990;
+      display: flex; align-items: center; gap: 4px;
+      background: rgba(237,234,230,0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px;
+    }
+    .nav-tab {
+      display: block; padding: 7px 18px;
+      color: var(--fg2); text-decoration: none;
+      font-size: 13px; font-weight: 500;
+      border-radius: 100px;
+      transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { color: var(--fg); }
+    .nav-tab.active { background: var(--white); color: var(--fg); }
+    .nav-cta {
+      display: block; padding: 8px 20px;
+      background: var(--black); color: var(--white);
+      text-decoration: none; font-size: 13px; font-weight: 500;
+      border-radius: 100px;
+      transition: opacity 0.2s;
+      white-space: nowrap; margin-left: 6px;
+    }
+    .nav-cta:hover { opacity: 0.82; }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative; overflow: hidden; text-align: center;
+      padding: 0 24px 100px;
+    }
+
+    /* Botanical SVG background */
+    .botanical {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; overflow: visible;
+    }
+
+    /* Dot texture overlay */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(26,25,24,0.055) 1px, transparent 1px);
+      background-size: 5px 5px;
+      pointer-events: none; z-index: 0;
+    }
+
+    .hero-inner { position: relative; z-index: 2; max-width: 760px; }
+
+    .eyebrow {
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--fg3);
+      margin-bottom: 28px;
+      opacity: 0; animation: fadeUp .7s ease .1s forwards;
+    }
+
+    h1 {
+      font-family: 'Faculty Glyphic', Georgia, serif;
+      font-size: clamp(48px, 7.5vw, 84px);
+      font-weight: 400; line-height: 1.08;
+      letter-spacing: -0.01em; color: var(--fg);
+      margin-bottom: 24px;
+      opacity: 0; animation: fadeUp .8s ease .25s forwards;
+    }
+
+    .hero-sub {
+      font-size: 16px; font-weight: 400; line-height: 1.7;
+      color: var(--fg2); max-width: 440px; margin: 0 auto 36px;
+      opacity: 0; animation: fadeUp .8s ease .4s forwards;
+    }
+
+    .hero-btns {
+      display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp .8s ease .55s forwards;
+    }
+
+    /* Buttons — pill style */
+    .btn-dark {
+      display: inline-block; padding: 12px 28px;
+      background: var(--black); color: var(--white);
+      text-decoration: none; border-radius: 100px;
+      font-size: 13.5px; font-weight: 500;
+      border: none; cursor: pointer;
+      transition: opacity .2s, transform .2s;
+    }
+    .btn-dark:hover { opacity: 0.82; transform: translateY(-1px); }
+
+    .btn-light {
+      display: inline-block; padding: 11px 26px;
+      background: rgba(255,255,255,0.7); color: var(--fg);
+      text-decoration: none; border-radius: 100px;
+      font-size: 13.5px; font-weight: 500;
+      border: 1px solid var(--border);
+      cursor: pointer; backdrop-filter: blur(8px);
+      transition: background .2s, transform .2s;
+    }
+    .btn-light:hover { background: var(--white); transform: translateY(-1px); }
+
+    /* ── Section layout ── */
+    .section { padding: 88px 24px; max-width: 1080px; margin: 0 auto; }
+    .section-divider { border: none; border-top: 1px solid var(--border); max-width: 1080px; margin: 0 auto; }
+
+    .sec-label {
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--fg3); margin-bottom: 16px;
+    }
+    .sec-heading {
+      font-family: 'Faculty Glyphic', Georgia, serif;
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 400; line-height: 1.1; letter-spacing: -0.01em;
+      color: var(--fg); margin-bottom: 16px;
+    }
+    .sec-sub {
+      font-size: 15.5px; font-weight: 400; line-height: 1.75;
+      color: var(--fg2); max-width: 520px;
+    }
+
+    /* ── Stats ── */
+    #stats { background: var(--bg2); padding: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .stats-inner { max-width: 1080px; margin: 0 auto; padding: 72px 24px; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      margin-top: 52px;
+    }
+    .stat-item {
+      padding: 32px 24px;
+      border-right: 1px solid var(--border);
+      transition: background .25s;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item:hover { background: rgba(255,255,255,0.4); }
+    .stat-num {
+      font-family: 'Faculty Glyphic', Georgia, serif;
+      font-size: 38px; font-weight: 400; color: var(--fg);
+      letter-spacing: -0.02em; margin-bottom: 8px;
+      line-height: 1;
+    }
+    .stat-label { font-size: 12.5px; color: var(--fg2); line-height: 1.5; }
+    .stat-icon { font-size: 18px; margin-bottom: 14px; }
+
+    /* ── Experience ── */
+    .exp-list { margin-top: 52px; border-top: 1px solid var(--border); }
+    .exp-row {
+      border-bottom: 1px solid var(--border);
+      padding: 32px 0;
+      display: grid; grid-template-columns: 200px 1fr auto;
+      gap: 32px; align-items: start;
+      transition: background .2s;
+      cursor: default;
+    }
+    .exp-row:hover { background: rgba(255,255,255,0.35); margin: 0 -24px; padding: 32px 24px; }
+    .exp-co { display: flex; align-items: center; gap: 12px; }
+    .exp-logo {
+      width: 42px; height: 42px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--white);
+    }
+    .exp-logo img { width: 26px; height: 26px; object-fit: contain; }
+    .exp-logo svg { width: 26px; height: 26px; }
+    .exp-co-name { font-size: 14px; font-weight: 600; color: var(--fg); }
+    .exp-co-role { font-size: 12px; color: var(--fg3); margin-top: 2px; }
+
+    .exp-body { }
+    .exp-bullets { display: flex; flex-direction: column; gap: 10px; }
+    .exp-bullet { display: flex; gap: 10px; font-size: 13.5px; color: var(--fg2); line-height: 1.6; }
+    .bk { color: var(--fg); font-weight: 600; flex-shrink: 0; white-space: nowrap; }
+
+    .exp-date-badge {
+      font-size: 11.5px; color: var(--fg3); white-space: nowrap;
+      border: 1px solid var(--border); border-radius: 100px;
+      padding: 4px 12px; height: fit-content;
+      background: rgba(255,255,255,0.5);
+    }
+
+    /* ── Case Studies ── */
+    #case-studies { background: var(--bg2); border-top: 1px solid var(--border); }
+    .cs-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; margin-top: 52px;
+      border: 1px solid var(--border);
+      background: var(--border);
+      border-radius: 16px; overflow: hidden;
+    }
+    .cs-card {
+      background: var(--bg2); padding: 32px;
+      cursor: pointer; position: relative; overflow: hidden;
+      transition: background .25s;
+    }
+    .cs-card:hover { background: rgba(255,255,255,0.55); }
+
+    .cs-num {
+      font-family: 'Faculty Glyphic', Georgia, serif;
+      font-size: 13px; color: var(--fg3); margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+    .cs-emoji { font-size: 28px; margin-bottom: 16px; display: block; }
+    .cs-title { font-family: 'Faculty Glyphic', Georgia, serif; font-size: 20px; font-weight: 400; color: var(--fg); margin-bottom: 10px; line-height: 1.25; }
+    .cs-sub { font-size: 13px; color: var(--fg2); line-height: 1.65; margin-bottom: 18px; }
+
+    .cs-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+    .cs-tag {
+      font-size: 11px; font-weight: 500; color: var(--fg2);
+      border: 1px solid var(--border); border-radius: 100px;
+      padding: 3px 10px; background: rgba(255,255,255,0.5);
+    }
+
+    .cs-expand-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12.5px; font-weight: 500; color: var(--fg);
+      background: rgba(255,255,255,0.6); border: 1px solid var(--border);
+      border-radius: 100px; padding: 8px 18px;
+      cursor: pointer; transition: background .2s, border-color .2s;
+      margin-top: 4px;
+    }
+    .cs-expand-btn:hover { background: var(--white); border-color: var(--border2); }
+    .cs-arrow { display: inline-block; transition: transform .3s; font-style: normal; }
+    .cs-expand-btn.open .cs-arrow { transform: rotate(90deg); }
+
+    .cs-detail {
+      max-height: 0; overflow: hidden;
+      transition: max-height .6s cubic-bezier(.4,0,.2,1);
+      border-top: 0px solid var(--border);
+    }
+    .cs-detail.open { max-height: 1200px; border-top: 1px solid var(--border); margin-top: 24px; padding-top: 24px; }
+
+    .cs-steps { display: flex; flex-direction: column; gap: 16px; }
+    .cs-step { display: flex; gap: 12px; }
+    .cs-step-n {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      border: 1px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 600; color: var(--fg3); margin-top: 2px;
+    }
+    .cs-step-title { font-size: 13.5px; font-weight: 600; color: var(--fg); margin-bottom: 4px; }
+    .cs-step-text { font-size: 13px; color: var(--fg2); line-height: 1.65; }
+
+    .cs-results {
+      background: rgba(255,255,255,0.5); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 20px; margin-top: 16px;
+    }
+    .cs-results-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--fg3); margin-bottom: 10px;
+    }
+    .cs-result-item {
+      display: flex; gap: 8px; font-size: 13px; color: var(--fg2);
+      line-height: 1.55; padding: 4px 0;
+    }
+    .cs-result-item::before { content: '—'; color: var(--fg3); flex-shrink: 0; }
+
+    /* ── About ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+      margin-top: 52px; align-items: start;
+    }
+    .about-body { font-size: 15.5px; line-height: 1.85; color: var(--fg2); }
+    .about-body p + p { margin-top: 18px; }
+    .about-body strong { color: var(--fg); font-weight: 600; }
+
+    .timeline { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+    .tl-row {
+      display: flex; gap: 20px; padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      transition: background .2s;
+    }
+    .tl-row:hover { background: rgba(255,255,255,0.4); margin: 0 -8px; padding: 20px 8px; }
+    .tl-year { font-size: 11px; font-weight: 600; color: var(--fg3); width: 36px; flex-shrink: 0; padding-top: 2px; letter-spacing: 0.04em; }
+    .tl-event { font-size: 13.5px; font-weight: 600; color: var(--fg); margin-bottom: 3px; }
+    .tl-desc { font-size: 12.5px; color: var(--fg2); line-height: 1.55; }
+
+    /* ── Skills ── */
+    .skill-section { margin-bottom: 36px; }
+    .skill-cat {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--fg3); margin-bottom: 14px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      font-size: 13px; font-weight: 400; color: var(--fg);
+      border: 1px solid var(--border); border-radius: 100px;
+      padding: 6px 16px; background: rgba(255,255,255,0.5);
+      transition: background .2s, border-color .2s, transform .15s;
+      cursor: default;
+    }
+    .skill-tag:hover { background: var(--white); border-color: var(--border2); transform: translateY(-1px); }
+
+    /* ── Ventures ── */
+    .ventures-card {
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 44px; margin-top: 52px;
+      background: rgba(255,255,255,0.35);
+    }
+    .ventures-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; }
+    .v-sub { font-family: 'Faculty Glyphic', Georgia, serif; font-size: 22px; font-weight: 400; margin-bottom: 20px; color: var(--fg); }
+    .v-stats { display: flex; flex-wrap: wrap; gap: 28px; padding-top: 24px; border-top: 1px solid var(--border); margin-top: 24px; }
+    .v-stat-num { font-family: 'Faculty Glyphic', Georgia, serif; font-size: 30px; font-weight: 400; color: var(--fg); }
+    .v-stat-label { font-size: 11.5px; color: var(--fg3); margin-top: 2px; }
+    .brand-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+    .brand-tag { font-size: 11.5px; color: var(--fg3); border: 1px solid var(--border); border-radius: 100px; padding: 4px 13px; background: rgba(255,255,255,0.4); }
+
+    /* ── Contact ── */
+    #contact-sec { border-top: 1px solid var(--border); text-align: center; }
+    .contact-card {
+      border: 1px solid var(--border); border-radius: 20px;
+      padding: 72px 44px; margin-top: 52px;
+      background: rgba(255,255,255,0.35);
+    }
+    .contact-sub { font-size: 16px; color: var(--fg2); line-height: 1.75; max-width: 420px; margin: 0 auto 36px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .c-link {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13.5px; font-weight: 400; color: var(--fg);
+      text-decoration: none;
+      border: 1px solid var(--border); border-radius: 100px;
+      padding: 10px 20px; background: rgba(255,255,255,0.5);
+      transition: background .2s, transform .15s;
+    }
+    .c-link:hover { background: var(--white); transform: translateY(-1px); }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px; text-align: center;
+      font-size: 12.5px; color: var(--fg3);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Reveal animation ── */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+
+    /* ── Float emoji ── */
+    .fmoji { position: fixed; pointer-events: none; z-index: 9990; font-size: 22px; animation: fup 1.3s ease forwards; }
+    @keyframes fup { 0%{opacity:1;transform:translateY(0)} 100%{opacity:0;transform:translateY(-90px)} }
+
+    /* ── Responsive ── */
+    @media(max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(3,1fr); }
+      .stat-item:nth-child(3) { border-right: none; }
+      .exp-row { grid-template-columns: 1fr; gap: 16px; }
+      .cs-grid { grid-template-columns: 1fr; }
+      .about-grid, .ventures-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media(max-width: 640px) {
+      #bottom-nav { bottom: 16px; padding: 5px; gap: 2px; }
+      .nav-tab { padding: 6px 12px; font-size: 12px; }
+      .nav-cta { padding: 7px 14px; font-size: 12px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-item:nth-child(2n) { border-right: none; }
+      .stat-item:nth-child(3) { border-right: 1px solid var(--border); }
+      .ventures-card { padding: 28px 20px; }
+      .contact-card { padding: 44px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="prog"></div>
+
+<!-- ════ BOTTOM NAV ════ -->
+<nav id="bottom-nav">
+  <a href="#hero"         class="nav-tab active">Home</a>
+  <a href="#experience"   class="nav-tab">Experience</a>
+  <a href="#case-studies" class="nav-tab">Work</a>
+  <a href="#about"        class="nav-tab">About</a>
+  <a href="#contact-sec"  class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section id="hero">
+
+  <!-- Botanical SVG illustration -->
+  <svg class="botanical" viewBox="0 0 1400 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <filter id="sketch">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="soften">
+        <feGaussianBlur stdDeviation="0.4"/>
+      </filter>
+    </defs>
+
+    <g fill="none" stroke="#1a1918" stroke-width="0.7" opacity="0.13" filter="url(#sketch)">
+      <!-- LEFT COLUMN -->
+      <!-- Shaft -->
+      <rect x="60" y="160" width="88" height="520" rx="2"/>
+      <rect x="70" y="165" width="68" height="510" rx="1" opacity="0.4"/>
+      <!-- Fluting lines -->
+      <line x1="82" y1="165" x2="82" y2="675"/>
+      <line x1="94" y1="165" x2="94" y2="675"/>
+      <line x1="106" y1="165" x2="106" y2="675"/>
+      <line x1="118" y1="165" x2="118" y2="675"/>
+      <line x1="130" y1="165" x2="130" y2="675"/>
+      <!-- Capital top -->
+      <path d="M 40,160 Q 104,130 168,160 Q 160,150 148,140 Q 130,132 104,130 Q 78,132 60,140 Q 48,150 40,160 Z"/>
+      <path d="M 50,140 Q 104,115 158,140"/>
+      <path d="M 56,125 Q 104,105 152,125"/>
+      <!-- Volute left -->
+      <path d="M 40,160 C 20,155 15,140 25,128 C 35,116 55,118 58,130 C 62,142 50,148 44,142 C 38,136 42,126 50,128"/>
+      <!-- Volute right -->
+      <path d="M 168,160 C 188,155 193,140 183,128 C 173,116 153,118 150,130 C 146,142 158,148 164,142 C 170,136 166,126 158,128"/>
+      <!-- Base -->
+      <rect x="45" y="680" width="118" height="16" rx="2"/>
+      <rect x="38" y="695" width="132" height="10" rx="2"/>
+      <rect x="30" y="704" width="148" height="8" rx="2"/>
+
+      <!-- Left floral cluster -->
+      <circle cx="35" cy="280" r="18"/>
+      <circle cx="35" cy="280" r="10"/>
+      <path d="M 17,280 Q 25,260 35,262 Q 45,260 53,280"/>
+      <path d="M 17,280 Q 25,300 35,298 Q 45,300 53,280"/>
+      <path d="M 35,262 Q 15,268 18,280 Q 15,292 35,298"/>
+      <path d="M 35,262 Q 55,268 52,280 Q 55,292 35,298"/>
+
+      <circle cx="10" cy="380" r="14"/>
+      <path d="M -3,380 Q 3,366 10,368 Q 17,366 23,380 Q 17,394 10,392 Q 3,394 -3,380"/>
+
+      <!-- Vine tendrils from capital -->
+      <path d="M 104,130 C 80,100 50,80 30,50 C 15,30 20,10 40,5"/>
+      <path d="M 104,130 C 130,95 160,70 185,40"/>
+      <path d="M 80,110 C 55,85 25,75 0,55"/>
+      <!-- Leaves on vines -->
+      <path d="M 60,90 C 50,80 42,85 45,95 C 48,105 60,100 60,90 Z"/>
+      <path d="M 40,65 C 30,55 22,60 25,70 C 28,80 40,75 40,65 Z"/>
+      <path d="M 140,85 C 150,75 158,80 155,90 C 152,100 140,95 140,85 Z"/>
+
+      <!-- Ground florals left -->
+      <path d="M 104,700 C 80,720 50,740 20,760"/>
+      <circle cx="20" cy="762" r="16"/>
+      <path d="M 4,762 Q 12,746 20,748 Q 28,746 36,762 Q 28,778 20,776 Q 12,778 4,762"/>
+      <path d="M 104,700 C 130,720 155,740 175,765"/>
+      <circle cx="175" cy="767" r="12"/>
+
+      <!-- RIGHT COLUMN (mirror) -->
+      <rect x="1252" y="160" width="88" height="520" rx="2"/>
+      <rect x="1262" y="165" width="68" height="510" rx="1" opacity="0.4"/>
+      <line x1="1274" y1="165" x2="1274" y2="675"/>
+      <line x1="1286" y1="165" x2="1286" y2="675"/>
+      <line x1="1298" y1="165" x2="1298" y2="675"/>
+      <line x1="1310" y1="165" x2="1310" y2="675"/>
+      <line x1="1322" y1="165" x2="1322" y2="675"/>
+      <!-- Capital top -->
+      <path d="M 1232,160 Q 1296,130 1360,160 Q 1352,150 1340,140 Q 1322,132 1296,130 Q 1270,132 1252,140 Q 1240,150 1232,160 Z"/>
+      <path d="M 1242,140 Q 1296,115 1350,140"/>
+      <path d="M 1248,125 Q 1296,105 1344,125"/>
+      <!-- Volute left -->
+      <path d="M 1232,160 C 1212,155 1207,140 1217,128 C 1227,116 1247,118 1250,130 C 1254,142 1242,148 1236,142 C 1230,136 1234,126 1242,128"/>
+      <!-- Volute right -->
+      <path d="M 1360,160 C 1380,155 1385,140 1375,128 C 1365,116 1345,118 1342,130 C 1338,142 1350,148 1356,142 C 1362,136 1358,126 1350,128"/>
+      <!-- Base -->
+      <rect x="1237" y="680" width="118" height="16" rx="2"/>
+      <rect x="1230" y="695" width="132" height="10" rx="2"/>
+      <rect x="1222" y="704" width="148" height="8" rx="2"/>
+
+      <!-- Right floral -->
+      <circle cx="1365" cy="280" r="18"/>
+      <circle cx="1365" cy="280" r="10"/>
+      <path d="M 1347,280 Q 1355,260 1365,262 Q 1375,260 1383,280"/>
+      <path d="M 1347,280 Q 1355,300 1365,298 Q 1375,300 1383,280"/>
+      <circle cx="1390" cy="380" r="14"/>
+
+      <!-- Right vines -->
+      <path d="M 1296,130 C 1320,100 1350,80 1370,50 C 1385,30 1380,10 1360,5"/>
+      <path d="M 1296,130 C 1270,95 1240,70 1215,40"/>
+      <path d="M 1320,110 C 1345,85 1375,75 1400,55"/>
+      <path d="M 1340,90 C 1350,80 1358,85 1355,95 C 1352,105 1340,100 1340,90 Z"/>
+      <path d="M 1360,65 C 1370,55 1378,60 1375,70 C 1372,80 1360,75 1360,65 Z"/>
+      <path d="M 1260,85 C 1250,75 1242,80 1245,90 C 1248,100 1260,95 1260,85 Z"/>
+
+      <!-- Right ground florals -->
+      <path d="M 1296,700 C 1320,720 1350,740 1380,760"/>
+      <circle cx="1380" cy="762" r="16"/>
+      <path d="M 1364,762 Q 1372,746 1380,748 Q 1388,746 1396,762 Q 1388,778 1380,776 Q 1372,778 1364,762"/>
+      <path d="M 1296,700 C 1270,720 1245,740 1225,765"/>
+      <circle cx="1225" cy="767" r="12"/>
+
+      <!-- Top center garland -->
+      <path d="M 350,0 C 400,30 450,20 500,40 C 550,58 600,45 650,55 C 700,65 700,65 700,65 C 700,65 750,65 800,55 C 850,45 900,58 950,40 C 1000,20 1050,30 1100,0"/>
+      <path d="M 450,5 C 490,25 530,18 570,32 C 610,46 650,38 700,45 C 750,38 790,46 830,32 C 870,18 910,25 950,5"/>
+      <!-- Leaves on garland -->
+      <ellipse cx="500" cy="22" rx="14" ry="8" transform="rotate(-20,500,22)"/>
+      <ellipse cx="600" cy="38" rx="12" ry="7" transform="rotate(-10,600,38)"/>
+      <ellipse cx="700" cy="48" rx="10" ry="6"/>
+      <ellipse cx="800" cy="38" rx="12" ry="7" transform="rotate(10,800,38)"/>
+      <ellipse cx="900" cy="22" rx="14" ry="8" transform="rotate(20,900,22)"/>
+
+      <!-- Bottom center florals -->
+      <path d="M 550,860 C 580,840 620,845 650,830 C 680,815 700,820 700,820 C 700,820 720,815 750,830 C 780,845 820,840 850,860"/>
+      <circle cx="700" cy="818" r="20"/>
+      <circle cx="700" cy="818" r="12"/>
+      <path d="M 680,818 Q 690,798 700,800 Q 710,798 720,818 Q 710,838 700,836 Q 690,838 680,818"/>
+      <circle cx="640" cy="840" r="12"/>
+      <circle cx="760" cy="840" r="12"/>
+    </g>
+  </svg>
+
+  <div class="hero-inner">
+    <p class="eyebrow">Ali Mody</p>
+    <h1>Marketer. Builder.<br>AI Strategist.</h1>
+    <p class="hero-sub">Ali partners with teams across the technology landscape to build AI systems, scale growth engines, and establish a market presence that lasts.</p>
+    <div class="hero-btns">
+      <a href="#case-studies" class="btn-dark">View work</a>
+      <a href="#contact-sec" class="btn-light">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ STATS ════ -->
+<div id="stats">
+  <div class="stats-inner">
+    <p class="sec-label reveal">By the numbers</p>
+    <h2 class="sec-heading reveal">Work that compounds.</h2>
+    <div class="stats-grid reveal">
+      <div class="stat-item">
+        <div class="stat-icon">💰</div>
+        <div class="stat-num" data-target="10" data-prefix="$" data-suffix="M+">$0M+</div>
+        <div class="stat-label">Revenue generated via StratLab</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">👁️</div>
+        <div class="stat-num" data-target="5" data-suffix="B+">0B+</div>
+        <div class="stat-label">Impressions across platforms</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">🏦</div>
+        <div class="stat-num" data-target="500" data-prefix="$" data-suffix="K">$0K</div>
+        <div class="stat-label">Capital reallocated @ Google</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">📺</div>
+        <div class="stat-num" data-target="850" data-suffix="K+">0</div>
+        <div class="stat-label">YouTube subscribers for NicoPolo</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">❤️</div>
+        <div class="stat-num" data-target="140" data-prefix="$" data-suffix="K">$0K</div>
+        <div class="stat-label">Raised for charity via MC-Ultimate</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ EXPERIENCE ════ -->
+<hr class="section-divider" />
+<div class="section" id="experience">
+  <p class="sec-label reveal">Experience</p>
+  <h2 class="sec-heading reveal">Where it was built.</h2>
+  <p class="sec-sub reveal">From M&A deal rooms at Uber to AI strategy at Google — a track record built at the intersection of technology, capital, and growth.</p>
+
+  <div class="exp-list">
+
+    <div class="exp-row reveal">
+      <div class="exp-co">
+        <div class="exp-logo">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        </div>
+        <div>
+          <div class="exp-co-name">Google</div>
+          <div class="exp-co-role">AI/ML Strategy</div>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-bullets">
+          <div class="exp-bullet"><span class="bk">Agentic AI —</span><span>Engineered an agentic framework to aggregate disparate sales data and qualitative commentary into executive-ready reporting for Search Ads strategy.</span></div>
+          <div class="exp-bullet"><span class="bk">Ecosystem Growth —</span><span>Reshaped Google Cloud GTM roadmap by engineering a growth model surfacing key adoption drivers across high-potential partner ecosystems.</span></div>
+          <div class="exp-bullet"><span class="bk">GTM & Alliances —</span><span>Drove competitive analysis translating insights into a forward-looking alliance strategy to capture market share through strategic integrations.</span></div>
+        </div>
+      </div>
+      <div class="exp-date-badge">Oct 2023 – Present</div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-co">
+        <div class="exp-logo">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        </div>
+        <div>
+          <div class="exp-co-name">Google</div>
+          <div class="exp-co-role">Product Finance</div>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-bullets">
+          <div class="exp-bullet"><span class="bk">$500K Allocated —</span><span>Operationalized a capital efficiency framework that reallocated $500K to fund high-priority product initiatives as an internal resource allocator.</span></div>
+          <div class="exp-bullet"><span class="bk">Cross-Functional GTM —</span><span>Streamlined stakeholder engagement between Engineering and Product leadership, eliminating critical bottlenecks in the Android dev lifecycle.</span></div>
+          <div class="exp-bullet"><span class="bk">100+ hrs Saved —</span><span>Led a process re-engineering initiative recovering 100+ FTE hours, establishing a scalable foundation for future product launches.</span></div>
+        </div>
+      </div>
+      <div class="exp-date-badge">May – Sept 2023</div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-co">
+        <div class="exp-logo" style="background:#000;">
+          <svg viewBox="0 0 52 20" xmlns="http://www.w3.org/2000/svg"><text x="26" y="15" font-family="'Arial Black','Helvetica Neue',sans-serif" font-size="15" font-weight="900" fill="white" text-anchor="middle" letter-spacing="-0.5">Uber</text></svg>
+        </div>
+        <div>
+          <div class="exp-co-name">Uber</div>
+          <div class="exp-co-role">M&A Finance</div>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-bullets">
+          <div class="exp-bullet"><span class="bk">Post-Merger —</span><span>Drove HKTaxi acquisition integration, coordinating across legal, product, and business units to define the commercial roadmap and realize synergies.</span></div>
+          <div class="exp-bullet"><span class="bk">Deal Modeling —</span><span>Constructed P&L valuation models to stress-test investment theses for Uber Freight, providing the quantitative backbone for executive capital allocation.</span></div>
+          <div class="exp-bullet"><span class="bk">Portfolio —</span><span>Engineered a real-time portfolio tracking system to monitor deal performance, enabling leadership to assess investment viability on demand.</span></div>
+        </div>
+      </div>
+      <div class="exp-date-badge">June – Dec 2022</div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-co">
+        <div class="exp-logo" style="background:#fff; border: 1px solid #e0ddd9;">
+          <svg viewBox="0 0 44 54" xmlns="http://www.w3.org/2000/svg" fill="#1a1918">
+            <!-- Castle battlements -->
+            <rect x="2" y="6" width="7" height="9"/>
+            <rect x="11" y="2" width="9" height="13"/>
+            <rect x="24" y="2" width="9" height="13"/>
+            <rect x="35" y="6" width="7" height="9"/>
+            <!-- Castle body -->
+            <rect x="0" y="13" width="44" height="20"/>
+            <!-- 3 wave stripes -->
+            <path d="M0,36 Q11,32 22,36 Q33,40 44,36 L44,40 Q33,44 22,40 Q11,36 0,40 Z"/>
+            <path d="M0,43 Q11,39 22,43 Q33,47 44,43 L44,47 Q33,51 22,47 Q11,43 0,47 Z"/>
+            <path d="M0,50 Q11,46 22,50 Q33,54 44,50 L44,54 L0,54 Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="exp-co-name">StratLab</div>
+          <div class="exp-co-role">Founder</div>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-bullets">
+          <div class="exp-bullet"><span class="bk">Creator Agency —</span><span>Bootstrapped a creator consultancy serving Honey, Logitech, HyperX and more — designing niche marketing campaigns end-to-end for over $10M in revenue.</span></div>
+          <div class="exp-bullet"><span class="bk">Gaming Platform —</span><span>Recruited and led dev teams to ship novel games and platforms, owning the full product lifecycle from concept to launch.</span></div>
+          <div class="exp-bullet"><span class="bk">Onchain —</span><span>Pioneered early crypto utility at 16, building bridges between Web2 creator economies and onchain infrastructure.</span></div>
+        </div>
+      </div>
+      <div class="exp-date-badge">2017 – Present</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════ CASE STUDIES ════ -->
+<div id="case-studies">
+  <div class="section" style="padding-bottom: 88px;">
+    <p class="sec-label reveal">Work</p>
+    <h2 class="sec-heading reveal">Selected projects.</h2>
+    <p class="sec-sub reveal">A collection of end-to-end product and strategy work — from zero-to-one concepts to scaled outcomes. Select any to read more.</p>
+
+    <div class="cs-grid">
+
+      <div class="cs-card reveal">
+        <div class="cs-num">Case Study 01</div>
+        <span class="cs-emoji">📺</span>
+        <div class="cs-title">NicoPolo — Designing a $1M ARR Engagement Engine</div>
+        <div class="cs-sub">A data-driven brand and product strategy built to scale an anonymous creator's new, public-facing identity from zero — without losing what made the original brand work.</div>
+        <div class="cs-tags">
+          <span class="cs-tag">$1M+ ARR Merch</span>
+          <span class="cs-tag">850K+ Subscribers</span>
+          <span class="cs-tag">Lead Strategist</span>
+        </div>
+        <button class="cs-expand-btn" data-panel="cs1"><span class="btn-text">See how it was done</span> <span class="cs-arrow">›</span></button>
+        <div class="cs-detail" id="cs1">
+          <div class="cs-steps">
+            <div class="cs-step"><div class="cs-step-n">1</div><div><div class="cs-step-title">The Challenge — A One-Way Door</div><div class="cs-step-text">NicoPolo was a major anonymous creator wanting to launch a face-reveal brand. A failed launch would permanently damage his existing business. We needed a strategy with total conviction — not a tentative experiment.</div></div></div>
+            <div class="cs-step"><div class="cs-step-n">2</div><div><div class="cs-step-title">Designing for Conversion — Merch CTAs</div><div class="cs-step-text">Instead of generic store links, I designed interactive content assets integrated directly into the viewing experience. On-brand animated lower thirds made the sales pitch feel like part of the content, not an interruption.</div></div></div>
+            <div class="cs-step"><div class="cs-step-n">3</div><div><div class="cs-step-title">The "Text Nico" Product</div><div class="cs-step-text">Designed and shipped a custom SMS engagement platform giving fans a direct, personal channel to Nico. Text blasts from a first-person POV created 1-on-1 connection a comment section could never match.</div></div></div>
+            <div class="cs-step"><div class="cs-step-n">4</div><div><div class="cs-step-title">User Research Loop</div><div class="cs-step-text">Turned the SMS platform into a two-way research engine. Fans sent feedback and poll responses on videos. We iterated the content strategy in real-time, de-risking the pivot continuously.</div></div></div>
+          </div>
+          <div class="cs-results">
+            <div class="cs-results-label">Results</div>
+            <div class="cs-result-item">Grew new brand from 0 → 500K subscribers during tenure (now 850K+)</div>
+            <div class="cs-result-item">$1M+ ARR merchandise business driven by custom CTA assets and community loyalty</div>
+            <div class="cs-result-item">Engagement systems still powering growth years later — proof of long-term product quality</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-card reveal">
+        <div class="cs-num">Case Study 02</div>
+        <span class="cs-emoji">🎮</span>
+        <div class="cs-title">MC-Ultimate — $140K Raised for Charity</div>
+        <div class="cs-sub">Co-founding a pandemic-era charity tournament by building a product compelling enough to attract the world's largest creators — and keep them coming back.</div>
+        <div class="cs-tags">
+          <span class="cs-tag">$140K Raised</span>
+          <span class="cs-tag">#1 YouTube & Twitch</span>
+          <span class="cs-tag">Co-founder & Product Lead</span>
+        </div>
+        <button class="cs-expand-btn" data-panel="cs2"><span class="btn-text">See how it was done</span> <span class="cs-arrow">›</span></button>
+        <div class="cs-detail" id="cs2">
+          <div class="cs-steps">
+            <div class="cs-step"><div class="cs-step-n">1</div><div><div class="cs-step-title">The Opportunity — COVID Content Spike</div><div class="cs-step-text">During COVID-19, I identified the spike in content consumption as a moment to channel attention for charitable impact. Key insight: a charity event is only as good as the product you put in creators' hands.</div></div></div>
+            <div class="cs-step"><div class="cs-step-n">2</div><div><div class="cs-step-title">Strategy — Personally Investing $10K</div><div class="cs-step-text">I didn't wait for permission. I personally invested $10,000 to fund development — putting my own conviction behind the idea's potential. This unlocked the resources to build something truly high-quality.</div></div></div>
+            <div class="cs-step"><div class="cs-step-n">3</div><div><div class="cs-step-title">Product Design — Custom Gamemodes</div><div class="cs-step-text">Led the full creative and dev cycle: brainstorming gamemodes optimized for live audiences, guiding the dev team from concept briefs to a stable, shippable product on a tight deadline.</div></div></div>
+            <div class="cs-step"><div class="cs-step-n">4</div><div><div class="cs-step-title">Go-to-Market — Live Coordination</div><div class="cs-step-text">Coordinated creators, technical teams, and charities for maximum live impact. The event ran flawlessly with overwhelmingly positive feedback from all participating creators.</div></div></div>
+          </div>
+          <div class="cs-results">
+            <div class="cs-results-label">Results</div>
+            <div class="cs-result-item">$140,000+ raised for charity across multiple causes</div>
+            <div class="cs-result-item">Dominated the top viewership slots on YouTube and Twitch simultaneously</div>
+            <div class="cs-result-item">Post-event creator highlight reels generated millions of additional organic views</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-card reveal">
+        <div class="cs-num">Case Study 03</div>
+        <span class="cs-emoji">🏢</span>
+        <div class="cs-title">StratLab Agency — $10M in Generated Revenue</div>
+        <div class="cs-sub">Designing a two-sided business model that solved an authentic need for both brands and creators — and scaled it to $10M in revenue across Honey, Logitech, HyperX, and more.</div>
+        <div class="cs-tags">
+          <span class="cs-tag">$10M+ Revenue</span>
+          <span class="cs-tag">Honey · Logitech · HyperX</span>
+          <span class="cs-tag">Founder</span>
+        </div>
+        <button class="cs-expand-btn" data-panel="cs3"><span class="btn-text">See how it was done</span> <span class="cs-arrow">›</span></button>
+        <div class="cs-detail" id="cs3">
+          <div class="cs-steps">
+            <div class="cs-step"><div class="cs-step-n">1</div><div><div class="cs-step-title">The Two-Sided Problem</div><div class="cs-step-text">Brands: "How do we drive authentic sales?" Creators: "How do I monetize without selling out?" I founded the agency as the product that solved both simultaneously through niche marketing design.</div></div></div>
+            <div class="cs-step"><div class="cs-step-n">2</div><div><div class="cs-step-title">Service Design — The Win-Win Model</div><div class="cs-step-text">Three-step model: (1) Discover — consult brands on core goals. (2) Identify — find creators in underserved niches. (3) Design — build custom campaigns (integrations, co-branded content, events) delivering genuine audience value.</div></div></div>
+            <div class="cs-step"><div class="cs-step-n">3</div><div><div class="cs-step-title">End-to-End Campaign Management</div><div class="cs-step-text">Not just brokers — creative strategists building every campaign from the ground up. Owned the product lifecycle from brief through performance tracking for Honey, Logitech, HyperX and more.</div></div></div>
+          </div>
+          <div class="cs-results">
+            <div class="cs-results-label">Results</div>
+            <div class="cs-result-item">$10,000,000+ in revenue for partner brands and small businesses</div>
+            <div class="cs-result-item">5B+ total impressions across Twitch and YouTube campaigns</div>
+            <div class="cs-result-item">Provided creators with new sustainable revenue streams without compromising brand authenticity</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════ ABOUT ════ -->
+<hr class="section-divider" />
+<div class="section" id="about">
+  <p class="sec-label reveal">About</p>
+  <h2 class="sec-heading reveal">Built to build.</h2>
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>Ali has been building products and businesses since the age of 14 — starting with game servers, expanding into creator platforms, and scaling a consultancy to <strong>$10M in revenue</strong> before finishing college.</p>
+      <p>That foundation — shipping products, managing teams, finding markets — informs everything. At <strong>Uber</strong>, that meant stress-testing M&A theses and integrating acquisitions. At <strong>Google</strong>, it means engineering agentic AI frameworks and reshaping Cloud GTM roadmaps.</p>
+      <p>The through-line is consistent: <strong>identify the opportunity, build the system, deliver the result.</strong></p>
+    </div>
+    <div class="reveal">
+      <div class="timeline">
+        <div class="tl-row">
+          <div class="tl-year">2014</div>
+          <div><div class="tl-event">Started building at 14</div><div class="tl-desc">Developed and monetized game servers — first exposure to the full product lifecycle.</div></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2017</div>
+          <div><div class="tl-event">Founded StratLab at 16</div><div class="tl-desc">Pioneered crypto payment layers, bootstrapped creator consultancy and gaming platforms.</div></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2020</div>
+          <div><div class="tl-event">MC-Ultimate charity event</div><div class="tl-desc">Co-founded $140K charity tournament, personally invested $10K, dominated YouTube & Twitch.</div></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2022</div>
+          <div><div class="tl-event">Uber — San Francisco</div><div class="tl-desc">M&A Finance Analyst: HKTaxi integration, Uber Freight deal modeling, portfolio tracking.</div></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2024</div>
+          <div><div class="tl-event">Google — Chicago</div><div class="tl-desc">Finance intern → AI/ML Strategy Associate. Agentic frameworks, Cloud GTM roadmaps.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ VENTURES ════ -->
+<hr class="section-divider" />
+<div class="section" id="ventures" style="padding-bottom: 88px;">
+  <p class="sec-label reveal">Ventures</p>
+  <h2 class="sec-heading reveal">StratLab</h2>
+  <p class="sec-sub reveal">Founded at 16. A creator consultancy, growth agency, and gaming platform — bootstrapped to $10M+ in revenue and 5B+ impressions across Twitch and YouTube.</p>
+  <div class="ventures-card reveal">
+    <div class="ventures-grid">
+      <div>
+        <div class="v-sub">What we built</div>
+        <div class="exp-bullets">
+          <div class="exp-bullet"><span class="bk">Agency —</span><span style="color:var(--fg2)">Designed niche marketing campaigns for Honey, Logitech, HyperX and more — end-to-end from brief to performance reporting.</span></div>
+          <div class="exp-bullet"><span class="bk">Gaming —</span><span style="color:var(--fg2)">Recruited and led dev teams to ship novel games and platforms, owning the full product lifecycle from concept to launch.</span></div>
+          <div class="exp-bullet"><span class="bk">Onchain —</span><span style="color:var(--fg2)">Pioneered early crypto utility at 16, building bridges between Web2 creator economies and onchain infrastructure.</span></div>
+        </div>
+        <div class="brand-tags">
+          <span class="brand-tag">Honey</span>
+          <span class="brand-tag">Logitech</span>
+          <span class="brand-tag">HyperX</span>
+          <span class="brand-tag">Twitch</span>
+          <span class="brand-tag">YouTube</span>
+        </div>
+      </div>
+      <div>
+        <div class="v-sub">By the numbers</div>
+        <div class="v-stats">
+          <div><div class="v-stat-num">$10M+</div><div class="v-stat-label">Revenue generated</div></div>
+          <div><div class="v-stat-num">5B+</div><div class="v-stat-label">Total impressions</div></div>
+          <div><div class="v-stat-num">$140K</div><div class="v-stat-label">Raised for charity</div></div>
+          <div><div class="v-stat-num">2017</div><div class="v-stat-label">Founded (age 16)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ CONTACT ════ -->
+<div class="section" id="contact-sec" style="text-align:center; border-top: 1px solid var(--border);">
+  <p class="sec-label reveal">Contact</p>
+  <h2 class="sec-heading reveal">Work together.</h2>
+  <div class="contact-card reveal">
+    <p class="contact-sub">Ali is open to strategy engagements, advisory roles, and conversations about building something new. Reach out directly.</p>
+    <div class="contact-links">
+      <a href="mailto:aliimody1@gmail.com" class="c-link">✉ aliimody1@gmail.com</a>
+      <a href="tel:6103939711" class="c-link">📱 610-393-9711</a>
+      <a href="https://linkedin.com/in/alimody" target="_blank" rel="noopener" class="c-link">↗ linkedin.com/in/alimody</a>
+      <div class="c-link" style="cursor:default">📍 Chicago, IL</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Ali Mody &nbsp;·&nbsp; Chicago, IL &nbsp;·&nbsp; AI Strategy & Product
+</footer>
+
+<!-- ════ SCRIPTS ════ -->
+<script>
+(() => {
+  // ── Custom cursor ──
+  const cur = document.getElementById('cur');
+  let mx = 0, my = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+  });
+  document.querySelectorAll('a,button,.cs-card,.exp-row,.tl-row,.stat-item,.skill-tag,.c-link,.btn-dark,.btn-light').forEach(el => {
+    el.addEventListener('mouseenter', () => cur.classList.add('big'));
+    el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+  });
+
+  // ── Scroll progress ──
+  const prog = document.getElementById('prog');
+  window.addEventListener('scroll', () => {
+    prog.style.width = (scrollY / (document.body.scrollHeight - innerHeight) * 100) + '%';
+  }, { passive: true });
+
+  // ── Bottom nav click scroll ──
+  document.querySelectorAll('#bottom-nav a').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // ── Hero button scroll ──
+  document.querySelectorAll('.hero-btns a').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // ── Bottom nav active ──
+  const navTabs = document.querySelectorAll('.nav-tab');
+  const sections = [...document.querySelectorAll('#hero,#stats,#experience,#case-studies,#skills,#about,#ventures,#contact-sec')];
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (scrollY >= s.offsetTop - 260) current = s.id; });
+    navTabs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  }, { passive: true });
+
+  // ── Scroll reveal ──
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('in'), i * 60); });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  // ── Counter animation ──
+  let counted = false;
+  const co = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting || counted) return;
+    counted = true;
+    document.querySelectorAll('[data-target]').forEach(el => {
+      const target = +el.dataset.target, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+      let cur = 0; const step = target / 55;
+      const t = setInterval(() => {
+        cur = Math.min(cur + step, target);
+        el.textContent = pre + Math.floor(cur) + suf;
+        if (cur >= target) clearInterval(t);
+      }, 18);
+    });
+  }, { threshold: 0.3 });
+  co.observe(document.getElementById('stats'));
+
+  // ── Case study expand ──
+  document.querySelectorAll('.cs-expand-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.panel;
+      const panel = document.getElementById(id);
+      const isOpen = panel.classList.contains('open');
+      document.querySelectorAll('.cs-detail.open').forEach(p => p.classList.remove('open'));
+      document.querySelectorAll('.cs-expand-btn.open').forEach(b => { b.classList.remove('open'); b.querySelector('.btn-text').textContent = 'See how it was done'; });
+      if (!isOpen) {
+        panel.classList.add('open');
+        btn.classList.add('open');
+        btn.querySelector('.btn-text').textContent = 'Close';
+        setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+      }
+    });
+  });
+
+  // ── Skill tag subtle wobble ──
+  document.querySelectorAll('.skill-tag').forEach(tag => {
+    tag.addEventListener('mouseenter', () => {
+      tag.animate([{ transform: 'translateY(-1px) rotate(-1deg)' }, { transform: 'translateY(-2px) rotate(0.5deg)' }, { transform: 'translateY(-1px)' }], { duration: 250, easing: 'ease-out' });
+    });
+  });
+
+  // ── Float emoji on click ──
+  const emojis = ['✦', '◆', '○', '△', '✿', '❋', '◇', '✧'];
+  document.addEventListener('click', e => {
+    if (e.target.closest('a,button')) return;
+    const el = document.createElement('div');
+    el.className = 'fmoji';
+    el.style.color = 'var(--fg3)';
+    el.style.fontSize = '18px';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = e.clientX - 9 + 'px'; el.style.top = e.clientY - 9 + 'px';
+    document.body.appendChild(el); setTimeout(() => el.remove(), 1400);
+  });
+
+  // ── Konami code easter egg ──
+  const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  let ki = 0;
+  document.addEventListener('keydown', e => {
+    if (e.key === konami[ki]) { ki++; } else { ki = 0; return; }
+    if (ki === konami.length) {
+      ki = 0;
+      const msg = document.createElement('div');
+      msg.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--white);border:1px solid var(--border);border-radius:16px;padding:32px 40px;z-index:9999;text-align:center;font-family:Faculty Glyphic,serif;font-size:22px;color:var(--fg);box-shadow:0 20px 60px rgba(0,0,0,0.08);max-width:400px;';
+      msg.innerHTML = '<div style="font-size:32px;margin-bottom:12px">✦</div>Easter egg unlocked.<div style="font-family:Inter Tight,sans-serif;font-size:13px;color:var(--fg2);margin-top:10px;font-weight:400">Konami code — you clearly have great attention to detail.</div><button onclick="this.parentNode.remove()" style="margin-top:20px;padding:8px 24px;background:var(--black);color:var(--white);border:none;border-radius:100px;font-size:13px;cursor:pointer;font-family:Inter Tight,sans-serif">Close</button>';
+      document.body.appendChild(msg);
+    }
+  });
+})();
+</script>
+</body>
+</html>
